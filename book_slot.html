@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Book Slot - ParkEase{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Book Slot {{ slot.slot_number }}</h2>
+    <p class="slot-info"><b>Location:</b> {{ slot.location }} &nbsp;|&nbsp; <b>Vehicle Type:</b> {{ slot.vehicle_type }}</p>
+
+    <form method="POST">
+        <label for="vehicle_number">Vehicle Number</label>
+        <input type="text" id="vehicle_number" name="vehicle_number" placeholder="e.g. AP09XY1234" required>
+
+        <label for="booking_date">Booking Date</label>
+        <input type="date" id="booking_date" name="booking_date" required>
+
+        <label for="start_time">Start Time</label>
+        <input type="time" id="start_time" name="start_time" required>
+
+        <label for="end_time">End Time</label>
+        <input type="time" id="end_time" name="end_time" required>
+
+        <button type="submit" class="btn btn-full">Confirm Booking</button>
+    </form>
+    <a href="{{ url_for('dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+</div>
+{% endblock %}

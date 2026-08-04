@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}History - ParkEase{% endblock %}
+{% block content %}
+<h2>My Booking History</h2>
+
+{% if bookings %}
+<table class="booking-table">
+    <thead>
+        <tr>
+            <th>Slot</th>
+            <th>Location</th>
+            <th>Vehicle No.</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.slot_number }}</td>
+            <td>{{ b.location }}</td>
+            <td>{{ b.vehicle_number }}</td>
+            <td>{{ b.booking_date }}</td>
+            <td>{{ b.start_time }} - {{ b.end_time }}</td>
+            <td>
+                <span class="status-badge status-{{ b.status }}">{{ b.status | capitalize }}</span>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">No bookings yet. <a href="{{ url_for('dashboard') }}">Book a slot now</a>.</p>
+{% endif %}
+{% endblock %}

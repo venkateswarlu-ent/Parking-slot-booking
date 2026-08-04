@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - ParkEase{% endblock %}
+{% block content %}
+<h2>Parking Dashboard</h2>
+
+<div class="stats-row">
+    <div class="stat-box">
+        <span class="stat-number">{{ total }}</span>
+        <span class="stat-label">Total Slots</span>
+    </div>
+    <div class="stat-box stat-available">
+        <span class="stat-number">{{ available }}</span>
+        <span class="stat-label">Available</span>
+    </div>
+    <div class="stat-box stat-booked">
+        <span class="stat-number">{{ booked }}</span>
+        <span class="stat-label">Booked</span>
+    </div>
+</div>
+
+<h3>All Parking Slots</h3>
+<div class="slots-grid">
+    {% for slot in slots %}
+    <div class="slot-card {{ 'slot-available' if slot.status == 'available' else 'slot-booked' }}">
+        <div class="slot-number">{{ slot.slot_number }}</div>
+        <div class="slot-location">{{ slot.location }}</div>
+        <div class="slot-type">{{ slot.vehicle_type }}</div>
+        <div class="slot-status">{{ slot.status | capitalize }}</div>
+        {% if slot.status == 'available' %}
+            <a href="{{ url_for('book_slot', slot_id=slot.id) }}" class="btn btn-small">Book Now</a>
+        {% else %}
+            <button class="btn btn-small btn-disabled" disabled>Unavailable</button>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<h3>My Active Bookings</h3>
+{% if my_bookings %}
+<table class="booking-table">
+    <thead>
+        <tr>
+            <th>Slot</th>
+            <th>Location</th>
+            <th>Vehicle No.</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in my_bookings %}
+        <tr>
+            <td>{{ b.slot_number }}</td>
+            <td>{{ b.location }}</td>
+            <td>{{ b.vehicle_number }}</td>
+            <td>{{ b.booking_date }}</td>
+            <td>{{ b.start_time }} - {{ b.end_time }}</td>
+            <td><a href="{{ url_for('cancel_booking', booking_id=b.id) }}" class="btn btn-small btn-danger" onclick="return confirm('Cancel this booking?')">Cancel</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">You have no active bookings.</p>
+{% endif %}
+{% endblock %}

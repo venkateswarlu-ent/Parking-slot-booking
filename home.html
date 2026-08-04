@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Home - ParkEase{% endblock %}
+{% block content %}
+<div class="hero">
+    <h1>Smart Parking Slot Booking System</h1>
+    <p>Find and reserve a parking slot in seconds. No more circling the lot.</p>
+    {% if session.user_id %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-large">Go to Dashboard</a>
+    {% else %}
+        <a href="{{ url_for('register') }}" class="btn btn-large">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-large btn-outline">Login</a>
+    {% endif %}
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>🔍 Real-time Availability</h3>
+        <p>See which slots are open right now, organized by floor and vehicle type.</p>
+    </div>
+    <div class="feature-card">
+        <h3>⚡ Instant Booking</h3>
+        <p>Reserve a slot in a couple of clicks with your vehicle number and time window.</p>
+    </div>
+    <div class="feature-card">
+        <h3>📋 Booking History</h3>
+        <p>Track all your past and current bookings, and cancel anytime.</p>
+    </div>
+</div>
+{% endblock %}
